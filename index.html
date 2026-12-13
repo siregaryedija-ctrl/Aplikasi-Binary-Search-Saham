@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Binary Search: Harga Saham Harian</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- 1. Header Polos & Bersih -->
+    <header class="page-header">
+      <div class="header-text">
+        <h1>Analisis Binary Search: Harga Saham Harian</h1>
+        <p id="dataset-subtitle" class="subtitle">
+          Perbandingan Running Time Iteratif vs Rekursif (Data Sampel AAPL · 10.000 baris)
+        </p>
+      </div>
+      <div class="header-actions">
+        <label for="csv-upload-input" class="btn btn-ghost btn-sm" title="Unggah file CSV dari Yahoo Finance atau Kaggle">
+          Upload CSV (Yahoo/Kaggle)
+        </label>
+        <input id="csv-upload-input" type="file" accept=".csv" hidden />
+        <button id="btn-reset-sample" type="button" class="btn btn-ghost btn-sm hidden">
+          Reset Sampel
+        </button>
+        <button id="btn-theme-toggle" type="button" class="btn btn-ghost btn-sm" aria-label="Ganti tema tampilan">
+          Mode Terang
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Tata Letak 2 Kolom: Kiri (Grafik + Tabel), Kanan (Panel Kontrol) -->
+    <div class="workspace-grid">
+      <!-- Kolom Kiri: Grafik & Tabel -->
+      <div class="main-column">
+        <section class="card result-card" aria-label="Grafik Running Time">
+          <div class="card-header">
+            <h2>Grafik Running Time</h2>
+            <div class="card-header-right">
+              <div class="legend">
+                <span id="legend-iter" class="legend-item">
+                  <span class="legend-swatch swatch-iter"></span> Iteratif
+                </span>
+                <span id="legend-rec" class="legend-item">
+                  <span class="legend-swatch swatch-rec"></span> Rekursif
+                </span>
+              </div>
+              <button id="btn-export-png" type="button" class="btn btn-ghost btn-sm">
+                Unduh PNG
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div id="chart-container" class="chart-container"></div>
+            <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+          </div>
+        </section>
+
+        <section class="card result-card" aria-label="Tabel Perbandingan Running Time">
+          <div class="card-header">
+            <h2>Tabel Perbandingan Running Time</h2>
+            <span id="table-meta" class="meta-text">Skenario: Worst Case · Key: Date · K = 5.000</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ukuran Input (N)</th>
+                  <th>Iteratif (µs)</th>
+                  <th>Rekursif (µs)</th>
+                  <th>Jumlah Langkah</th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card-footer">
+            Kompleksitas: Iteratif O(log n) · Space O(1) | Rekursif O(log n) · Space O(log n)
+          </div>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan: Panel Kontrol -->
+      <aside class="sidebar-column" aria-label="Pengaturan Analisis">
+        <section class="card controls-card">
+          <h2 class="sidebar-title">Pengaturan Analisis</h2>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="ctrl-key">Urut Berdasarkan</label>
+              <select id="ctrl-key">
+                <option value="date" selected>Tanggal (Date)</option>
+                <option value="close">Harga Penutupan (Close)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ctrl-method">Metode</label>
+              <select id="ctrl-method">
+                <option value="both" selected>Keduanya (Iteratif &amp; Rekursif)</option>
+                <option value="iter">Iteratif</option>
+                <option value="rec">Rekursif</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ctrl-scenario">Skenario Uji</label>
+              <select id="ctrl-scenario">
+                <option value="worst" selected>Worst Case (Tidak Ada)</option>
+                <option value="average">Average Case (Acak)</option>
+                <option value="best">Best Case (Tengah)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ctrl-sizes">Ukuran Input (N)</label>
+              <input id="ctrl-sizes" type="text" value="10, 100, 500, 1000, 5000, 10000" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="controls-footer">
+            <button id="btn-analyze" type="button" class="btn btn-primary btn-full">
+              Mulai Analisis
+            </button>
+            <p id="bench-info" class="info-text">
+              Data sudah terurut sebelum timer dijalankan · Rata-rata 5.000x uji
+            </p>
+          </div>
+          <p id="bench-error" class="inline-alert hidden" role="status"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
