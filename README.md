@@ -19,4 +19,4 @@ npx serve .
 Anggota Kelompok 7:
 - Yedija Johanan Siregar - 109082500075
 - Husni Rizal Sahbana - 109082500042
-- Joshua Nathanael - 109082530033 
+- Joshua Nathanael - 109082530033
