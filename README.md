@@ -16,8 +16,5 @@ Cukup buka file `index.html` langsung di browser, atau jalankan static server lo
 npx serve .
 ```
 
-## Cara Deploy Gratis ke GitHub Pages
-1. Buat repository baru di GitHub dan unggah seluruh file (`index.html`, `styles.css`, `app.js`, `README.md`).
-2. Buka **Settings → Pages** pada repository tersebut.
-3. Pada bagian **Build and deployment**, pilih **Source: Deploy from a branch**, lalu pilih branch `main` dan folder `/ (root)`.
-4. Klik **Save** — dalam 1–2 menit link aplikasi GitHub Pages siap dibuka dan dicantumkan di poster (atau dijadikan QR Code).
+Anggota Kelompok 7:
+- Yedija Johanan Siregar ~ 109082500075
